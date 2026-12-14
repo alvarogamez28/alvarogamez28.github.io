@@ -73,7 +73,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
 
 /* Proyectos (activar cuando haya alguno) */
 .intro{margin-top:12px;max-width:640px;color:var(--muted)}
-.cards{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cards{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .card{display:flex;flex-direction:column;gap:10px;padding:28px;background:var(--white);border:1px solid var(--line);border-radius:10px;text-decoration:none}
 .card:hover{border-color:var(--ink);color:var(--ink)}
 .tag{align-self:flex-start;padding:3px 10px;background:#E3E8F2;font-size:14px;font-weight:600;border-radius:4px}
@@ -110,6 +110,7 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
     <nav aria-label="Principal">
       <a href="#sobre">Sobre mí</a>
       <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
       <a href="#formacion">Formación</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -167,34 +168,26 @@ section.block{padding:72px 0;border-top:1px solid var(--line)}
       </div>
     </section>
 
-    <!--
-    PROYECTOS: quita este comentario (esta línea y la de "FIN PROYECTOS")
-    cuando tengas el primero subido a GitHub, cambia los href="#" por
-    los enlaces reales y borra las tarjetas que aún no existan.
-    Añade también <a href="#proyectos">Proyectos</a> al menú de arriba.
-
     <section id="proyectos" class="block">
       <h2>Proyectos</h2>
-      <p class="intro">Todo el código y los writeups están en mi GitHub.</p>
+      <p class="intro">Herramientas y material que voy creando. Todo el código está en mi <a href="https://github.com/alvarogamez28" target="_blank" rel="noopener">GitHub</a>.</p>
       <div class="cards">
-        <a class="card" href="#">
-          <span class="tag tag-tool">Herramienta</span>
-          <span class="card-title">Enumerador de WordPress</span>
-          <span class="card-text">Script en Python que detecta usuarios expuestos, plugins vulnerables y endpoints abiertos.</span>
-        </a>
-        <a class="card" href="#">
-          <span class="tag">Writeups</span>
-          <span class="card-title">Máquinas resueltas</span>
-          <span class="card-text">HackTheBox y TryHackMe explicadas paso a paso: qué probé, qué falló y por qué funcionó.</span>
-        </a>
-        <a class="card" href="#">
-          <span class="tag">Metodología</span>
-          <span class="card-title">Apuntes de la eJPT v2</span>
-          <span class="card-text">Reconocimiento, explotación, post-explotación y pivoting, con los comandos que uso.</span>
+        <a class="card" href="https://github.com/alvarogamez28/firstrecon" target="_blank" rel="noopener">
+          <span class="tag tag-tool">Herramienta · Python</span>
+          <span class="card-title">FirstRecon</span>
+          <span class="card-text">Automatiza el reconocimiento inicial con Nmap en dos fases: primero encuentra los puertos abiertos y después saca servicios y versiones. Genera un informe en Markdown listo para el writeup.</span>
         </a>
       </div>
     </section>
-    FIN PROYECTOS -->
+
+    <!--
+    PLANTILLA PARA NUEVOS PROYECTOS: copia este bloque dentro de <div class="cards">
+        <a class="card" href="ENLACE_AL_REPO" target="_blank" rel="noopener">
+          <span class="tag">Writeups</span>
+          <span class="card-title">Título</span>
+          <span class="card-text">Descripción corta.</span>
+        </a>
+    -->
 
     <section id="formacion" class="block">
       <h2>Certificaciones y formación</h2>
