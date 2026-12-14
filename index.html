@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álvaro Gámez | Junior Pentester</title>
+<meta name="description" content="Álvaro Gámez, junior pentester en Sevilla. Pentesting web, respuesta a incidentes y automatización SOC con Python. Preparando la eJPT v2.">
+<meta property="og:title" content="Álvaro Gámez | Junior Pentester">
+<meta property="og:description" content="Pentesting web, respuesta a incidentes y automatización SOC con Python. Disponibilidad inmediata.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213D'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff' text-anchor='middle'%3EÁG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F6F8; --ink:#14213D; --muted:#5A6478; --soft:#3E4A60;
+  --line:#D5DBE3; --accent:#C2410C; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--ink)}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;margin:0}
+h2{font-stretch:115%;font-weight:700;font-size:32px;line-height:1.1}
+h3{font-family:'Public Sans',system-ui,sans-serif;font-size:19px}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--white);padding:8px 14px;z-index:10}
+
+/* Cabecera */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+.top nav a{text-decoration:none}
+
+/* Inicio */
+.hero{padding:96px 0 80px}
+.hello{font-size:18px;color:var(--muted);margin-bottom:20px}
+.hero h1{font-stretch:125%;font-weight:800;font-size:clamp(52px,9vw,112px);line-height:.95;letter-spacing:-.02em}
+.lead{margin-top:28px;max-width:640px;font-size:22px;line-height:1.5}
+.facts{margin:56px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:18px 24px 18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:2px solid var(--ink);border-radius:6px;font-weight:600;text-decoration:none}
+.btn-solid{background:var(--ink);color:var(--white)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+
+/* Secciones */
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+.split{display:flex;flex-wrap:wrap;gap:32px 64px}
+.split > h2{flex:1 1 220px}
+.split > .body{flex:999 1 520px;max-width:680px}
+.body p + p{margin-top:18px}
+
+.jobs{margin-top:40px}
+.job{display:flex;flex-wrap:wrap;gap:8px 64px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:2px solid var(--ink)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job .when{flex:1 1 220px;color:var(--muted)}
+.job .what{flex:999 1 520px;max-width:680px}
+.job .what p{margin-top:6px}
+
+.certs{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
+.certs p{padding:16px 0;border-top:1px solid var(--line)}
+.certs span{color:var(--muted)}
+
+/* Proyectos (activar cuando haya alguno) */
+.intro{margin-top:12px;max-width:640px;color:var(--muted)}
+.cards{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:10px;padding:28px;background:var(--white);border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.card:hover{border-color:var(--ink);color:var(--ink)}
+.tag{align-self:flex-start;padding:3px 10px;background:#E3E8F2;font-size:14px;font-weight:600;border-radius:4px}
+.tag-tool{background:#FBE7DC;color:#9A3412}
+.card-title{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.card-text{color:var(--soft)}
+
+/* Contacto */
+.contact{background:var(--ink);color:var(--white);margin-top:24px}
+.contact .wrap{padding-top:88px;padding-bottom:88px}
+.contact h2{font-stretch:125%;font-weight:800;font-size:clamp(36px,5vw,56px);line-height:1.05}
+.contact .intro{color:#C9D1E0;font-size:19px;margin:20px 0 36px;max-width:560px}
+.links{display:flex;flex-wrap:wrap;gap:16px 40px;font-size:19px;font-weight:600}
+.contact a{color:var(--white);overflow-wrap:anywhere}
+.contact a:hover{color:#FDBA8C}
+.contact a:focus-visible{outline-color:#FDBA8C}
+.foot{margin-top:64px;font-size:14px;color:#9AA6BD}
+
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hero{padding:64px 0 56px}
+  .lead{font-size:19px}
+  section.block{padding:56px 0}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio">Álvaro Gámez</a>
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <p class="hello">Hola, soy</p>
+      <h1>Álvaro Gámez</h1>
+      <p class="lead">Junior pentester. Busco y explico fallos de seguridad en aplicaciones web antes de que lo haga otro.</p>
+      <dl class="facts">
+        <div><dt>Busco</dt><dd>Puesto junior en pentesting o SOC</dd></div>
+        <div><dt>Desde</dt><dd>Sevilla, remoto o híbrido</dd></div>
+        <div><dt>Disponibilidad</dt><dd>Inmediata</dd></div>
+        <div><dt>Ahora mismo</dt><dd>Preparando la eJPT v2</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-solid" href="cv/Alvaro-Gamez-CV.pdf" download>Descargar CV (PDF)</a>
+        <a class="btn" href="#contacto">Escríbeme</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="block split">
+      <h2>Sobre mí</h2>
+      <div class="body">
+        <p>Trabajé años en hostelería mientras estudiaba informática por mi cuenta. Hice el Grado Medio de Sistemas y el Superior de Desarrollo Web, pasé por soporte técnico y después por Capgemini, donde automatizaba tareas de un SOC con Python.</p>
+        <p>En 2026 terminé el Máster en Ciberseguridad. En las prácticas hice pentesting de caja negra sobre webs y respondí a incidentes reales: servidores con malware, puertas traseras y spam SEO. Me gusta el lado ofensivo, y entiendo bien el defensivo porque he estado en él.</p>
+      </div>
+    </section>
+
+    <section id="experiencia" class="block">
+      <h2>Experiencia</h2>
+      <div class="jobs">
+        <div class="job">
+          <p class="when">2026</p>
+          <div class="what">
+            <h3>Prácticas de pentesting y respuesta a incidentes</h3>
+            <p>Auditorías de caja negra a webs WordPress, informes de hallazgos por prioridad, limpieza de servidores comprometidos y bastionado posterior.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2023</p>
+          <div class="what">
+            <h3>Cybersecurity Consultant en Capgemini</h3>
+            <p>Automatización de procesos del SOC con Python.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2020 a 2022</p>
+          <div class="what">
+            <h3>Técnico informático en Imática</h3>
+            <p>Soporte, mantenimiento de equipos y redes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    PROYECTOS: quita este comentario (esta línea y la de "FIN PROYECTOS")
+    cuando tengas el primero subido a GitHub, cambia los href="#" por
+    los enlaces reales y borra las tarjetas que aún no existan.
+    Añade también <a href="#proyectos">Proyectos</a> al menú de arriba.
+
+    <section id="proyectos" class="block">
+      <h2>Proyectos</h2>
+      <p class="intro">Todo el código y los writeups están en mi GitHub.</p>
+      <div class="cards">
+        <a class="card" href="#">
+          <span class="tag tag-tool">Herramienta</span>
+          <span class="card-title">Enumerador de WordPress</span>
+          <span class="card-text">Script en Python que detecta usuarios expuestos, plugins vulnerables y endpoints abiertos.</span>
+        </a>
+        <a class="card" href="#">
+          <span class="tag">Writeups</span>
+          <span class="card-title">Máquinas resueltas</span>
+          <span class="card-text">HackTheBox y TryHackMe explicadas paso a paso: qué probé, qué falló y por qué funcionó.</span>
+        </a>
+        <a class="card" href="#">
+          <span class="tag">Metodología</span>
+          <span class="card-title">Apuntes de la eJPT v2</span>
+          <span class="card-text">Reconocimiento, explotación, post-explotación y pivoting, con los comandos que uso.</span>
+        </a>
+      </div>
+    </section>
+    FIN PROYECTOS -->
+
+    <section id="formacion" class="block">
+      <h2>Certificaciones y formación</h2>
+      <div class="certs">
+        <p><strong>eJPT v2</strong><br><span>En preparación</span></p>
+        <p><strong>CCNA</strong><br><span>Cisco</span></p>
+        <p><strong>CyberOps Associate</strong><br><span>Cisco</span></p>
+        <p><strong>ISO/IEC 27001 Foundation</strong><br><span>Seguridad de la información</span></p>
+        <p><strong>Máster en Ciberseguridad</strong><br><span>Grupo Atrium, 2025 a 2026</span></p>
+        <p><strong>Técnico Superior en DAW</strong><br><span>y Técnico en SMR</span></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contacto" class="contact">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p class="intro">Si tienes una vacante o conoces a alguien que busque un perfil como el mío, escríbeme.</p>
+    <div class="links">
+      <a href="mailto:alvarogamjim2ciclo@gmail.com">alvarogamjim2ciclo@gmail.com</a>
+      <a href="https://www.linkedin.com/in/%C3%A1lvaro-g%C3%A1mez" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/alvarogamez28" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://tryhackme.com/p/alvarohack28" target="_blank" rel="noopener">TryHackMe</a>
+      <a href="https://app.hackthebox.com/profile/1537790" target="_blank" rel="noopener">Hack The Box</a>
+    </div>
+    <p class="foot">Álvaro Gámez, Sevilla</p>
+  </div>
+</footer>
+</body>
+</html>
